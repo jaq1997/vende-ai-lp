@@ -1,57 +1,180 @@
-import { MessageSquare, Mail } from "lucide-react";
+import { useState } from "react";
+import { MessageSquare, Instagram, Globe } from "lucide-react";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+} from "@/components/ui/dialog";
 
 export const Footer = () => {
+  const [activeModal, setActiveModal] = useState<"terms" | "privacy" | null>(null);
+
+  const scrollToSection = (sectionId: string) => {
+    const element = document.getElementById(sectionId);
+    if (element) {
+      element.scrollIntoView({ behavior: "smooth" });
+    }
+  };
+
   return (
-    <footer id="footer" className="relative bg-[#050b07] py-12 px-4 text-zinc-400">
-      <div className="max-w-5xl mx-auto">
-        <div className="flex flex-col sm:flex-row items-start justify-between gap-6 pb-8 border-b border-primary/20">
-          <div className="max-w-md">
-            <div className="flex items-center space-x-2 mb-3">
-              <div className="w-7 h-7 rounded-lg bg-primary/20 border border-primary/30 flex items-center justify-center text-primary">
-                <MessageSquare className="w-3.5 h-3.5" />
-              </div>
-              <span className="text-lg font-bold text-white tracking-tight">VendeAI</span>
-              <span className="text-[11px] px-2 py-0.5 rounded bg-card text-zinc-400 font-medium">by Evolux360</span>
+    <footer id="footer" className="bg-zinc-900 text-zinc-300 py-16 px-4 border-t border-zinc-800">
+      <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-10">
+        {/* Coluna 1: Marca & Descrição */}
+        <div className="md:col-span-2 space-y-4">
+          <div className="flex items-center space-x-2.5 cursor-pointer" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>
+            <div className="w-8 h-8 rounded-lg bg-primary/20 border border-primary/30 flex items-center justify-center text-primary">
+              <MessageSquare className="w-4 h-4" />
             </div>
-            <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed">
-              O VendeAI é um assistente de vendas inteligente desenvolvido pela Evolux360 para responder clientes, tirar dúvidas e fechar vendas no WhatsApp 24h por dia.
-            </p>
+            <span className="text-xl font-bold text-white tracking-tight">VendeAI</span>
           </div>
 
-          <div className="flex items-start gap-8 text-xs sm:text-sm">
-            <div>
-              <h4 className="font-semibold text-white mb-2">Navegação</h4>
-              <ul className="space-y-1.5 text-zinc-400">
-                <li>
-                  <a href="#features" className="hover:text-primary transition-colors">
-                    Recursos
-                  </a>
-                </li>
-                <li>
-                  <a href="#how-it-works" className="hover:text-primary transition-colors">
-                    Como Funciona
-                  </a>
-                </li>
-              </ul>
-            </div>
+          <p className="text-xs sm:text-sm text-zinc-400 max-w-sm leading-relaxed">
+            O VendeAI é um Vendedor Inteligente desenvolvido pela <strong>Evolux360</strong> para responder clientes, tirar dúvidas de serviços e fechar vendas no WhatsApp 24h por dia.
+          </p>
 
-            <div>
-              <h4 className="font-semibold text-white mb-2">Contato</h4>
-              <ul className="space-y-1.5 text-zinc-400">
-                <li className="flex items-center gap-1.5">
-                  <Mail className="w-3.5 h-3.5 text-primary shrink-0" />
-                  <span>contatoevolux360@gmail.com</span>
-                </li>
-              </ul>
-            </div>
+          {/* Redes Sociais Evolux360 */}
+          <div className="flex items-center space-x-4 pt-2">
+            <a
+              href="https://instagram.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-9 h-9 rounded-full bg-zinc-800 flex items-center justify-center text-zinc-300 hover:text-white hover:bg-primary transition-colors"
+              aria-label="Instagram Evolux360"
+            >
+              <Instagram className="w-4 h-4" />
+            </a>
+            <a
+              href="https://evolux360.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-9 h-9 rounded-full bg-zinc-800 flex items-center justify-center text-zinc-300 hover:text-white hover:bg-primary transition-colors"
+              aria-label="Website Evolux360"
+            >
+              <Globe className="w-4 h-4" />
+            </a>
           </div>
         </div>
 
-        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-zinc-500 gap-3">
-          <p>© {new Date().getFullYear()} VendeAI by Evolux360. Todos os direitos reservados.</p>
-          <p className="text-zinc-600">Transformando seu WhatsApp em uma máquina de vendas.</p>
+        {/* Coluna 2: PRODUTO */}
+        <div>
+          <h4 className="text-sm font-bold text-white uppercase tracking-wider mb-4">Produto</h4>
+          <ul className="space-y-2.5 text-xs sm:text-sm text-zinc-400">
+            <li>
+              <button
+                onClick={() => scrollToSection("features")}
+                className="hover:text-primary transition-colors cursor-pointer"
+              >
+                Recursos
+              </button>
+            </li>
+            <li>
+              <button
+                onClick={() => scrollToSection("how-it-works")}
+                className="hover:text-primary transition-colors cursor-pointer"
+              >
+                Como Funciona
+              </button>
+            </li>
+            <li>
+              <button
+                onClick={() => scrollToSection("pricing")}
+                className="hover:text-primary transition-colors cursor-pointer"
+              >
+                Planos & Preços
+              </button>
+            </li>
+            <li>
+              <button
+                onClick={() => scrollToSection("faq")}
+                className="hover:text-primary transition-colors cursor-pointer"
+              >
+                Perguntas Frequentes
+              </button>
+            </li>
+          </ul>
+        </div>
+
+        {/* Coluna 3: LEGAL */}
+        <div>
+          <h4 className="text-sm font-bold text-white uppercase tracking-wider mb-4">Legal</h4>
+          <ul className="space-y-2.5 text-xs sm:text-sm text-zinc-400">
+            <li>
+              <button
+                onClick={() => setActiveModal("terms")}
+                className="hover:text-primary transition-colors cursor-pointer"
+              >
+                Termos de Uso
+              </button>
+            </li>
+            <li>
+              <button
+                onClick={() => setActiveModal("privacy")}
+                className="hover:text-primary transition-colors cursor-pointer"
+              >
+                Políticas de Privacidade
+              </button>
+            </li>
+            <li>
+              <button
+                onClick={() => scrollToSection("pricing")}
+                className="hover:text-primary transition-colors cursor-pointer"
+              >
+                Garantia de 7 Dias
+              </button>
+            </li>
+          </ul>
         </div>
       </div>
+
+      <div className="max-w-6xl mx-auto pt-12 mt-12 border-t border-zinc-800/80 flex flex-col sm:flex-row items-center justify-between text-xs text-zinc-500 gap-4">
+        <span>© {new Date().getFullYear()} VendeAI por Evolux360. Todos os direitos reservados.</span>
+        <span>Atendimento e vendas no WhatsApp de forma inteligente.</span>
+      </div>
+
+      {/* Modal Termos de Uso */}
+      <Dialog open={activeModal === "terms"} onOpenChange={() => setActiveModal(null)}>
+        <DialogContent className="max-w-lg bg-zinc-900 text-white border-zinc-800">
+          <DialogHeader>
+            <DialogTitle className="text-lg font-bold">Termos de Uso</DialogTitle>
+            <DialogDescription className="text-xs text-zinc-400">
+              Ao utilizar o serviço VendeAI desenvolvido pela Evolux360, você concorda com nossos termos de prestação de serviços de atendimento inteligente para WhatsApp.
+            </DialogDescription>
+          </DialogHeader>
+          <div className="text-xs text-zinc-300 space-y-3 max-h-60 overflow-y-auto pr-2 leading-relaxed">
+            <p>
+              1. <strong>Uso do Serviço:</strong> O VendeAI é uma ferramenta para automação e qualificação de atendimento ao cliente via WhatsApp.
+            </p>
+            <p>
+              2. <strong>Garantia:</strong> Garantimos 7 dias incondicionais para teste do produto a partir da confirmação do pedido.
+            </p>
+            <p>
+              3. <strong>Cancelamento:</strong> Você pode cancelar sua assinatura a qualquer momento através do seu painel na Kiwify ou entrando em contato com nosso suporte.
+            </p>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Modal Política de Privacidade */}
+      <Dialog open={activeModal === "privacy"} onOpenChange={() => setActiveModal(null)}>
+        <DialogContent className="max-w-lg bg-zinc-900 text-white border-zinc-800">
+          <DialogHeader>
+            <DialogTitle className="text-lg font-bold">Políticas de Privacidade</DialogTitle>
+            <DialogDescription className="text-xs text-zinc-400">
+              Sua privacidade e a segurança dos dados da sua empresa são prioridade absoluta na Evolux360.
+            </DialogDescription>
+          </DialogHeader>
+          <div className="text-xs text-zinc-300 space-y-3 max-h-60 overflow-y-auto pr-2 leading-relaxed">
+            <p>
+              1. <strong>Proteção de Dados:</strong> Não armazenamos nem vendemos dados pessoais de seus clientes a terceiros.
+            </p>
+            <p>
+              2. <strong>Segurança:</strong> As informações cadastradas para o seu Vendedor Inteligente são criptografadas e utilizadas exclusivamente para operar suas automações de atendimento no WhatsApp.
+            </p>
+          </div>
+        </DialogContent>
+      </Dialog>
     </footer>
   );
 };

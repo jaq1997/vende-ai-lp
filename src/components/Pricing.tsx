@@ -1,10 +1,10 @@
 import { Button } from "@/components/ui/button";
 import { Check, ShieldCheck, Star } from "lucide-react";
 
-const kiwifyMensal = import.meta.env.VITE_KIWIFY_MENSAL_URL ?? import.meta.env.VITE_KIWIFY_URL ?? "https://kiwify.com.br";
-const kiwifyTrimestral = import.meta.env.VITE_KIWIFY_TRIMESTRAL_URL ?? import.meta.env.VITE_KIWIFY_URL ?? "https://kiwify.com.br";
-const kiwifySemestral = import.meta.env.VITE_KIWIFY_SEMESTRAL_URL ?? import.meta.env.VITE_KIWIFY_URL ?? "https://kiwify.com.br";
-const kiwifyAnual = import.meta.env.VITE_KIWIFY_ANUAL_URL ?? import.meta.env.VITE_KIWIFY_URL ?? "https://kiwify.com.br";
+const kiwifyMensal = import.meta.env.VITE_KIWIFY_MENSAL_URL ?? "https://pay.kiwify.com.br/6Rzu7uD";
+const kiwifyTrimestral = import.meta.env.VITE_KIWIFY_TRIMESTRAL_URL ?? "https://pay.kiwify.com.br/u6J6LD9";
+const kiwifySemestral = import.meta.env.VITE_KIWIFY_SEMESTRAL_URL ?? "https://pay.kiwify.com.br/0yqq7K6";
+const kiwifyAnual = import.meta.env.VITE_KIWIFY_ANUAL_URL ?? "https://pay.kiwify.com.br/n9SfK1z";
 
 export const Pricing = () => {
   return (

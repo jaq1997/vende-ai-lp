@@ -34,10 +34,10 @@ export const Footer = () => {
             O VendeAI é um Vendedor Inteligente desenvolvido pela <strong>Evolux360</strong> para responder clientes, tirar dúvidas de serviços e fechar vendas no WhatsApp 24h por dia.
           </p>
 
-          {/* Redes Sociais Evolux360 */}
+          {/* Redes Sociais Oficiais da Evolux360 */}
           <div className="flex items-center space-x-4 pt-2">
             <a
-              href="https://instagram.com"
+              href="https://www.instagram.com/souevolux360"
               target="_blank"
               rel="noopener noreferrer"
               className="w-9 h-9 rounded-full bg-zinc-800 flex items-center justify-center text-zinc-300 hover:text-white hover:bg-primary transition-colors"
@@ -46,7 +46,7 @@ export const Footer = () => {
               <Instagram className="w-4 h-4" />
             </a>
             <a
-              href="https://evolux360.com"
+              href="https://evolux360.vercel.app/"
               target="_blank"
               rel="noopener noreferrer"
               className="w-9 h-9 rounded-full bg-zinc-800 flex items-center justify-center text-zinc-300 hover:text-white hover:bg-primary transition-colors"

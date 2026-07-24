@@ -134,6 +134,7 @@ All colors MUST be HSL.
     border: 1px solid var(--glass-border);
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
+    box-shadow: none;
   }
   
   .gradient-text {

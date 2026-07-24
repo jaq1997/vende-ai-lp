@@ -3,52 +3,48 @@ import { Bot, Clock, Shield, Smartphone } from "lucide-react";
 const features = [
   {
     icon: Bot,
-    title: "IA Avançada",
-    description: "Tecnologia de ponta que entende diferentes sotaques e contextos para transcrições precisas."
+    title: "Responde como você",
+    description: "Aprende o tom da sua loja e responde os clientes com naturalidade, sem parecer um robô genérico.",
   },
   {
     icon: Clock,
-    title: "Rapidez Incomparável",
-    description: "Transcrição em tempo real. Receba o texto em segundos após enviar o áudio."
+    title: "Nunca perde uma venda",
+    description: "Responde na hora, mesmo de madrugada. Enquanto você dorme, ele já está qualificando o próximo lead.",
   },
   {
     icon: Shield,
-    title: "100% Seguro",
-    description: "Seus áudios são processados com máxima segurança e privacidade. Dados criptografados."
+    title: "Revisão humana quando importa",
+    description: "Casos mais delicados são sinalizados pra você revisar. A IA não decide sozinha o que exige seu toque.",
   },
   {
     icon: Smartphone,
-    title: "Fácil de Usar",
-    description: "Integração direta com WhatsApp. Sem apps extras, sem complicações."
-  }
+    title: "Zero código, zero complicação",
+    description: "Você configura tudo respondendo perguntas no próprio WhatsApp. Sem instalar nada, sem aprender a programar.",
+  },
 ];
 
 export const Features = () => {
   return (
     <section className="py-24 px-4">
       <div className="max-w-6xl mx-auto">
-        {/* Section header */}
         <div className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-bold mb-6">
-            Por que escolher nosso
-            <br />
-            <span className="gradient-text">agente de IA?</span>
+            Por que seu WhatsApp precisa de uma IA?
           </h2>
-          <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-            Desenvolvido com as mais avançadas tecnologias de IA para oferecer a melhor experiência em transcrição.
+          <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
+            Desenvolvido para lojistas que não têm tempo de responder tudo na hora — sem perder o tom da sua marca.
           </p>
         </div>
 
-        {/* Features grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {features.map((feature, index) => (
-            <div 
+            <div
               key={index}
-              className="glass-card rounded-2xl p-8 hover:bg-primary/5 transition-all duration-300 hover:scale-105 hover:shadow-card group"
+              className="glass-card rounded-2xl p-8 transition-all duration-300 hover:scale-[1.01] hover:bg-primary/5 group border border-primary/20 hover:border-primary/40"
             >
               <div className="flex items-start gap-6">
                 <div className="flex-shrink-0">
-                  <div className="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center group-hover:bg-primary/30 transition-colors duration-300">
+                  <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors duration-300">
                     <feature.icon className="w-6 h-6 text-primary" />
                   </div>
                 </div>

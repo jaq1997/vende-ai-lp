@@ -1,54 +1,55 @@
-import { MessageSquare, Send, Type } from "lucide-react";
+import { ShoppingBag, UserCheck, Rocket } from "lucide-react";
 
 const steps = [
   {
-    icon: Send,
-    number: "01",
-    title: "Garanta seu acesso",
-    description: "Compre e receba o link de configuração na hora.",
+    icon: ShoppingBag,
+    number: "1",
+    title: "Faça seu pedido",
+    description: "Garanta seu acesso com pagamento seguro na Kiwify e liberação imediata.",
   },
   {
-    icon: MessageSquare,
-    number: "02",
-    title: "Configure pelo WhatsApp",
-    description: "Responda algumas perguntas sobre sua loja. Nome, produtos e regras de atendimento prontos em minutos.",
+    icon: UserCheck,
+    number: "2",
+    title: "Setup Plug & Play em 5 minutos",
+    description: "Configure sua loja, produtos e regras com autonomia total no seu WhatsApp.",
   },
   {
-    icon: Type,
-    number: "03",
-    title: "Comece a vender",
-    description: "Seu assistente já está ativo, respondendo e qualificando leads no seu número.",
+    icon: Rocket,
+    number: "3",
+    title: "Vendedor Inteligente 24/7",
+    description: "Seu WhatsApp começa a atender, qualificar leads e fechar vendas de forma 100% automática.",
   },
 ];
 
 export const HowItWorks = () => {
   return (
-    <section className="py-24 px-4 bg-gradient-hero">
-      <div className="max-w-6xl mx-auto">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold mb-6">
-            Como funciona?
+    <section id="how-it-works" className="py-20 lg:py-28 px-4 bg-[#070e0a]">
+      <div className="max-w-4xl mx-auto">
+        <div className="text-center mb-14">
+          <h2 className="text-2xl sm:text-3xl font-bold text-white mb-3 tracking-tight">
+            Como funciona na prática?
           </h2>
-          <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-            Do pagamento à primeira venda automática, em poucos minutos.
+          <p className="text-sm sm:text-base text-zinc-300 max-w-xl mx-auto leading-relaxed">
+            Sem complicações técnicas ou instalações pesadas. Ativação rápida e autonomia total.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {steps.map((step, index) => (
-            <div key={index} className="h-full">
-              <div className="glass-card rounded-2xl p-8 text-center hover:bg-primary/5 transition-all duration-300 hover:scale-[1.01] border border-primary/20 h-full flex flex-col">
-                <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-primary/20 text-primary font-bold text-xl mb-6">
-                  {step.number}
-                </div>
-
-                <div className="w-12 h-12 mx-auto mb-6 text-primary">
-                  <step.icon className="w-full h-full" />
-                </div>
-
-                <h3 className="text-xl font-semibold mb-4">{step.title}</h3>
-                <p className="text-muted-foreground leading-relaxed">{step.description}</p>
+            <div
+              key={index}
+              className="rounded-xl bg-background/80 border border-primary/20 p-6 text-center relative flex flex-col items-center hover:border-primary/40 transition-all"
+            >
+              <div className="w-10 h-10 rounded-full bg-primary/10 border border-primary/20 text-primary font-bold text-base flex items-center justify-center mb-4">
+                {step.number}
               </div>
+
+              <div className="w-8 h-8 text-primary mb-3 flex items-center justify-center">
+                <step.icon className="w-6 h-6" />
+              </div>
+
+              <h3 className="text-base font-bold text-white mb-2">{step.title}</h3>
+              <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed">{step.description}</p>
             </div>
           ))}
         </div>
